@@ -153,6 +153,8 @@ body,.win,.wh,.wsc{color:#000!important;background:#fff!important;box-shadow:non
 .mchips .chip{padding:5px 0;border-radius:6px;font-size:11px;line-height:1.2;text-align:center;min-width:0;letter-spacing:-.2px}
 @media(max-width:380px){.mchips .chip{font-size:10px;letter-spacing:-.3px}}
 .mchips+.card{margin-top:8px}
+:root{--neg:#c62828}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--neg:#ff6b6b}}:root[data-theme="dark"]{--neg:#ff6b6b}
+.al .r.neg,.al .r.neg .ac{color:var(--neg);font-weight:700}
 .al{margin-top:10px;font-size:13.5px}.al .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0}
 .al .r>span:first-child{min-width:0}.al .dt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
 .al .ac,.al .sv{width:114px;flex:none}.al .sv{text-align:right;font-variant-numeric:tabular-nums;font-weight:inherit}.al .sv::after{content:")";visibility:hidden}
@@ -443,7 +445,7 @@ function mcards(adm){const r=R[sel],sel_=BL[sel];const parts=[['Pokok',r.pok,'--
 const paid=r.pt>0?Math.min(100,Math.max(0,(r.pt-r.p)/r.pt*100)):0,ov=h=>adm?h:`<div class="ov">${h}</div>`;
 return[
 ['Rincian simpanan',`<div class="bar">${parts.map(p=>`<div style="width:${r.tot>0?Math.max(p[1],0)/r.tot*100:0}%;background:var(${p[2]})"></div>`).join('')}</div>
-<div class="al">${parts.map(p=>`<div class="r"><span><i class="dt" style="background:var(${p[2]})"></i>${p[0]}</span>${accH(p[1])}</div>`).join('')}<div class="r tt"><span>Total simpanan</span>${accH(r.tot)}</div></div>`,{k:'m1'}],
+<div class="al">${parts.map(p=>`<div class="r${p[1]<0?' neg':''}"><span><i class="dt" style="background:var(${p[2]})"></i>${p[0]}</span>${accH(p[1])}</div>`).join('')}<div class="r tt"><span>Total simpanan</span>${accH(r.tot)}</div></div>`,{k:'m1'}],
 ['Pinjaman',(r.p>0||r.pt>0?`<div class="al" style="margin-top:0"><div class="r"><span>Sisa pinjaman</span>${accH(Math.max(r.p,0))}</div><div class="r"><span>Pinjaman baru (Jan–${sel_.slice(0,3)})</span>${accH(r.pb2)}</div><div class="r"><span>Angsuran (Jan–${sel_.slice(0,3)})</span>${accH(r.an)}</div><div class="r"><span>Partisipasi jasa (Jan–${sel_.slice(0,3)})</span>${accH(r.jasa)}</div></div>
 <div class="pg"><div style="width:${paid}%"></div></div><div class="note">${paid.toFixed(0)}% dari total pinjaman tahun ini sudah diangsur.</div>`:'<div class="sub">Belum ada pinjaman tahun ini.</div>')+`<div class="al sh"><div class="r"><span>Saham (untuk SHU)</span><b class="sv">${r.sh.toLocaleString('id-ID',{maximumFractionDigits:0})}</b></div></div>`,{k:'m2'}],
 ['Simpanan dan pinjaman per bulan',`${chart()}<div class="note"><span style="color:var(--c1)">●</span> Total simpanan &nbsp; <span style="color:var(--wr)">●</span> Sisa pinjaman &nbsp; Ketuk bulan untuk melihat posisinya.</div>`,{k:'m3'}],
