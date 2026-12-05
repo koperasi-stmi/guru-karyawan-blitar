@@ -453,7 +453,7 @@ return[
 ['Simpanan dan pinjaman per bulan',`${chart()}<div class="note"><span style="color:var(--c1)">●</span> Total simpanan &nbsp; <span style="color:var(--wr)">●</span> Sisa pinjaman &nbsp; Ketuk bulan untuk melihat posisinya.</div>`,{k:'m3'}],
 ['Riwayat bulanan',`${ov(`<table><tr><th class="c0">Bulan</th><th class="c1">Wajib</th><th class="c2">Sukarela +</th><th class="c3">Sukarela −</th><th class="c4">Angsuran</th><th class="c5">Pinjaman baru</th><th class="c6">Total simpanan</th><th class="c7">Sisa pinjaman</th></tr>
 ${R.map(x=>`<tr class="${x.i===sel?'on':''}"><td class="c0">${BL[x.i]}</td><td class="c1">${rp(x.wj)}</td><td class="c2">${rp(x.sim)}</td><td class="c3">${rp(x.amb)}</td><td class="c4">${rp(x.ang)}</td><td class="c5">${rp(x.pb)}</td><td class="c6">${rp(x.tot)}</td><td class="c7">${rp(Math.max(x.p,0))}</td></tr>`).join('')}</table>`)}
-<div class="note">Saham dihitung dari total simpanan tiap bulan dibagi Rp15.000. Bila ada selisih, hubungi pengurus koperasi.</div>`,{k:'m4',h:'tall'}]]}
+<div class="note">Bila ada selisih, hubungi pengurus koperasi.</div>`,{k:'m4',h:'tall'}]]}
 function draw(){if(ADMK){drawAdm();return}
 const tb=$('#tb'),ob=tb.querySelector('.ab'),xb=ob?ob.scrollLeft:0;tb.classList.remove('hide');tb.innerHTML=memBar();tb.querySelector('.ab').scrollLeft=xb;
 if(mV==='h'){$('#ap').innerHTML=infoHTML(mH);return}
