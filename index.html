@@ -410,6 +410,10 @@ td{border-bottom-color:var(--sep)}
  -webkit-backdrop-filter:blur(5px) saturate(1.4);backdrop-filter:blur(5px) saturate(1.4);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 14px rgba(var(--cr),.14),0 5px 12px rgba(0,0,0,.3)}
 :root[data-theme="daun"] #dg .dgc b,:root[data-theme="langit"] #dg .dgc b,:root[data-theme="sogan"] #dg .dgc b,:root[data-theme="mawar"] #dg .dgc b,:root[data-theme="salju"] #dg .dgc b{color:var(--cy);text-shadow:none}
+
+/* ===== Bilah anggota (hanya 2 tombol: Home & Simpanan Saya): huruf lebih besar ===== */
+#tb .ab:has(.fb:nth-child(2):last-child){gap:8px;padding:8px 8px 12px}
+#tb .ab:has(.fb:nth-child(2):last-child) .fb{font-size:clamp(14px,4.4vw,19px);padding:12px 6px;letter-spacing:.03em}
 </style></head><body><header id="hd"><img src="logo-koperasi.png" alt="Logo SMK Islam Blitar"><div><b>KOPERASI GURU &amp; KARYAWAN</b><span>STM ISLAM BLITAR</span></div><button id="thb" aria-label="Pilih tema" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button><div id="hu" class="hide"><span id="hno" class="hide"></span><span id="hun" data-fit="11" data-min="7"></span><button id="huo" aria-label="Menu akun" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div><button id="hul" class="hide"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Keluar</button></header>
 <div id="tb" class="hide"></div>
 <div class="w">
@@ -501,7 +505,7 @@ let out=`<div class="card ih"><h2>${lb}</h2>${h||(k==='umum'?'':'<div class="not
 if(k==='beranda'&&pg.length)out+=`<div class="card ih"><h2>Pengumuman terbaru</h2>${pgh}</div>`;
 if(k==='umum')out+=`<div class="card ih"><h2>Pengumuman</h2>${pgh||'<div class="note">Belum ada pengumuman.</div>'}</div>`;
 return out}
-function memBar(){const B=[['s','Simpanan Saya','Posisi simpanan dan pinjaman saya'],['h','Home','Profil dan aturan koperasi']];
+function memBar(){const B=[['h','Home','Profil dan aturan koperasi'],['s','Simpanan Saya','Posisi simpanan dan pinjaman saya']];
 return`<div class="ab">${B.map(b=>`<button class="fb ${mV===b[0]?'on':''}" data-m="${b[0]}" aria-pressed="${mV===b[0]}"${b[0]==='h'?` aria-haspopup="menu" aria-expanded="${ddOpen==='home'}"`:''} title="${b[2]}">${b[1]}</button>`).join('')}</div>${ddHTML()}`}
 function ddHTML(){const G=ddOpen==='rekap'?HGRP:ddOpen==='lap'?LMN:ddOpen==='home'?IGRP:null;if(!G)return'';const cur=ddOpen==='rekap'?homeV:ddOpen==='home'?mH:lapV;
 return`<div class="lmenu dd" role="menu">${G.map(g=>`<div class="lg1">${g[0]}</div>${g[1].map((v,n)=>`<button class="mi ${v[0]===cur?'on':''}" data-dd="${ddOpen}|${v[0]}" role="menuitem"><span class="no">${n+1}.</span><span>${v[1]}</span></button>`).join('')}`).join('')}</div>`}
