@@ -285,8 +285,6 @@ input,select{background:var(--inb);border-color:rgba(var(--cr),.32)}input:focus,
 }
 
 #thb{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(var(--hdr),.5);background:rgba(var(--hdr),.16);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
-/* setelah login: tombol pilihan tema disembunyikan (hanya ada di halaman login) */
-body.in #thb,body.in #ts{display:none!important}
 /* nomor anggota: di atas nama, tepat di bawah ikon tema */
 #hd #hno{position:absolute;right:44px;bottom:calc(100% + 1px)}
 #ts{position:fixed;inset:0;z-index:30;display:none;background:rgba(0,0,0,.55)}#ts.on{display:block}
@@ -299,6 +297,32 @@ body.in #thb,body.in #ts{display:none!important}
 #tp .th b{font-size:13.5px}#tp .th small{color:var(--muted);font-size:11px;margin-top:-4px}
 #tp .th.on{border-color:var(--cy);box-shadow:0 0 0 2px rgba(var(--cr),.45)}#tp .th.on b::after{content:" \2713";color:var(--cy)}
 @media print{#thb,#ts{display:none!important}}
+/* ===== tampilan setelah login ===== */
+body.cs{background-color:var(--bg);background-image:var(--tx-b,none);background-size:var(--tx-bs,auto);background-blend-mode:var(--tx-bm,normal);background-attachment:var(--tx-ba,scroll)}
+body.cs::after{display:none}
+body.ct .card,body.ct .win,body.ct .k:not(.a):not(.w2){background-color:var(--card);background-image:var(--tx-i,none);background-size:var(--tx-s,auto);background-blend-mode:var(--tx-m,normal)}
+:root body.cs .wt:not(.wn),:root body.cs .card>h2:first-child,:root body.cs .lmenu .lg1{background:linear-gradient(180deg,var(--pa),var(--pb));color:var(--pt)}
+body.cs #hd>div>b{color:var(--ht)}
+body.in #thb{top:3px;transform:none;width:30px;height:30px}
+body.in #ts{display:none!important}
+#as{position:fixed;inset:0;z-index:30;display:none;pointer-events:none}#as.on{display:block}
+#asp{pointer-events:auto;position:absolute;left:0;right:0;bottom:0;max-width:600px;margin:0 auto;max-height:62%;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--text);border-top:2px solid var(--ac);border-radius:18px 18px 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+#asp .t2{display:flex;justify-content:space-between;align-items:center;font:700 13px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+#asx{background:none;border:0;color:var(--muted);font-size:26px;line-height:1}
+#asp .ash{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+#asp .asps,#asp .asb{display:flex;gap:6px;flex-wrap:wrap}
+#asp .astx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#asp .astx button{display:flex;flex-direction:column;gap:4px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);text-align:left}
+#asp .astx .sw{display:block;height:42px;border-radius:6px;border:1px solid rgba(128,128,128,.35)}#asp .astx b{font-size:11.5px;font-weight:600}
+#asp .astx button.on{border-color:var(--ac);box-shadow:0 0 0 2px rgba(var(--cr),.5)}
+#asp .asg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#asp .asc,#asp .asr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--text)}
+#asp .asr{margin-top:8px}
+#asp input[type=color]{width:40px;height:28px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;flex:none}
+#asp input[type=range]{width:55%;padding:0;border:0;background:none}#asp input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--ac)}
+#asp textarea{width:100%;height:112px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+#asp .asb{margin-top:8px}
+@media print{#as{display:none!important}}
 </style></head><body><header id="hd"><img src="logo-koperasi.png" alt="Logo SMK Islam Blitar"><div><b>KOPERASI GURU &amp; KARYAWAN</b><span>STM ISLAM BLITAR</span></div><button id="thb" aria-label="Pilih tema" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button><div id="hu" class="hide"><span id="hno" class="hide"></span><span id="hun" data-fit="11" data-min="7"></span><button id="huo" aria-label="Menu akun" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div><button id="hul" class="hide"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Keluar</button></header>
 <div id="tb" class="hide"></div>
 <div class="w">
@@ -625,8 +649,8 @@ $('#ap').addEventListener('change',e=>{if(e.target.id==='as')openM(e.target.valu
 function fitEl(e){const mx=+e.dataset.fit||14,mn=+e.dataset.min||9;let f=mx;e.style.fontSize=f+'px';while(e.scrollWidth>e.clientWidth+.5&&f>mn){f-=.5;e.style.fontSize=f+'px'}}
 function fitAll(){document.querySelectorAll('[data-fit]').forEach(fitEl)}
 addEventListener('resize',fitAll);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
-function showU(n,no){const h=$('#hno');if(no!=null&&no!==''){h.textContent=no;h.classList.remove('hide')}else{h.textContent='';h.classList.add('hide')}$('#hun').textContent=n;$('#hu').classList.remove('hide');document.body.classList.add('in');fitAll()}
-function out(){$('#hu').classList.add('hide');$('#hul').classList.add('hide');$('#tb').classList.add('hide');$('#tb').innerHTML='';document.body.classList.remove('in');R=D=ADMK=ALL=null;view='rekap';homeV='';mV='s';mH='beranda';ddOpen='';anim='';rst=null;$('#ap').classList.add('hide');$('#ap').innerHTML='';$('#lg').classList.remove('hide');$('#pin').value='';pinSync();if(/^admin$/i.test($('#no').value.trim()))$('#no').value='';lbl()}
+function showU(n,no){const h=$('#hno');if(no!=null&&no!==''){h.textContent=no;h.classList.remove('hide')}else{h.textContent='';h.classList.add('hide')}$('#hun').textContent=n;$('#hu').classList.remove('hide');document.body.classList.add('in');window.appOn&&appOn();fitAll()}
+function out(){$('#hu').classList.add('hide');$('#hul').classList.add('hide');$('#tb').classList.add('hide');$('#tb').innerHTML='';document.body.classList.remove('in');window.appOff&&appOff();R=D=ADMK=ALL=null;view='rekap';homeV='';mV='s';mH='beranda';ddOpen='';anim='';rst=null;$('#ap').classList.add('hide');$('#ap').innerHTML='';$('#lg').classList.remove('hide');$('#pin').value='';pinSync();if(/^admin$/i.test($('#no').value.trim()))$('#no').value='';lbl()}
 (()=>{const hu=$('#huo'),hl=$('#hul'),sh=v=>{hl.classList.toggle('hide',!v);hu.setAttribute('aria-expanded',v)};let tm;
 hu.onclick=e=>{e.stopPropagation();const v=hl.classList.contains('hide');sh(v);clearTimeout(tm);if(v)tm=setTimeout(()=>sh(false),5000)};
 hl.onclick=()=>{sh(false);out()};
@@ -658,7 +682,7 @@ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getCompu
 try{localStorage.setItem('tema2',id)}catch(e){}}
 function draw(){tp.innerHTML='<div class="t2"><span>Pilih tema</span><button id="tx2" aria-label="Tutup">\u00d7</button></div><div class="tg2">'+
 TH.map(t=>`<button class="th ${t[0]===cur?'on':''}" data-t="${t[0]}"><span class="pv" style="background:linear-gradient(135deg,${t[3]} 0 45%,${t[5]} 45% 62%,${t[4]} 62% 100%)"></span><b>${t[1]}</b><small>${t[2]==='dark'?'Gelap':'Terang'}</small></button>`).join('')+'</div>'}
-document.getElementById('thb').onclick=()=>{draw();ts.classList.add('on')};
+document.getElementById('thb').onclick=()=>{if(document.body.classList.contains('in')){window.openAS&&openAS();return}draw();ts.classList.add('on')};
 ts.onclick=e=>{const b=e.target.closest('button');if(e.target===ts||(b&&b.id==='tx2')){ts.classList.remove('on');return}
 if(b&&b.dataset.t){apply(b.dataset.t);draw()}};
 addEventListener('keydown',e=>{if(e.key==='Escape')ts.classList.remove('on')});
@@ -670,4 +694,142 @@ if(cur==='mesin')delete r.dataset.theme;apply(cur);
 const ACR=/^(\u2212|-)?Rp\s?(\d[\d.]*)$/;
 function acctDom(){document.querySelectorAll('td').forEach(td=>{if(td.firstElementChild)return;const m=ACR.exec(td.textContent.trim());if(!m)return;const ng=!!m[1],nm=m[2],z=/^0+$/.test(nm.replace(/\./g,''));td.innerHTML=`<span class="ac${ng&&!z?' ng':''}"><i>Rp</i><b>${z?'-':ng?'('+nm+')':nm}</b></span>`})}
 let acQ=0;new MutationObserver(()=>{if(acQ)return;acQ=requestAnimationFrame(()=>{acQ=0;acctDom()})}).observe(document.body,{childList:true,subtree:true});acctDom();
+
+/* ===== Tampilan setelah login: tekstur, warna, pita, kode salin =====
+   Terpisah total dari tema halaman login (tema2). Disimpan di HP ini (localStorage "tampil"). */
+(()=>{
+const KEY='tampil',R=document.documentElement,B=document.body,Q=s=>document.querySelector(s);
+const DEF={tx:'grid',ts:50,bg:'#050d0b',cd:'#0a1814',tc:'#d9f5e7',ac:'#3ad6ee',h1:'#0c2622',h2:'#050e0c',hl:'#4de3ff',ht:'#ffffff',pa:'#3ad6ee',pb:'#3ad6ee',pt:'#02161a',ct:0};
+const CK=['bg','cd','tc','ac','h1','h2','hl','ht','pa','pb','pt'];
+const h2r=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const r2h=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const x=h2r(a),y=h2r(b);return r2h(x.map((v,i)=>v*t+y[i]*(1-t)))};
+const lum=h=>{const[r,g,b]=h2r(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const U=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
+/* ---------- tekstur (SVG, dibuat lewat kode: tanpa file gambar) ---------- */
+const GR='<feColorMatrix type="matrix" values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1"/>';
+const nz=(bf,o,sd,ty,rs)=>`<feTurbulence type="${ty||'fractalNoise'}" baseFrequency="${bf}" numOctaves="${o}" seed="${sd}" stitchTiles="stitch"${rs?` result="${rs}"`:''}/>`;
+const lv=(k,m)=>'<feComponentTransfer>'+['R','G','B'].map(c=>`<feFunc${c} type="linear" slope="${k.toFixed(2)}" intercept="${(.5-(m==null?.5:m)*k).toFixed(3)}"/>`).join('')+'</feComponentTransfer>';
+const fil=i=>`<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='f' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>${i}</filter><rect width='256' height='256' filter='url(#f)'/></svg>`;
+const lit=(bf,o,sd,sc,az,el,sh)=>fil(nz(bf,o,sd)+`<feDiffuseLighting surfaceScale="${sc.toFixed(2)}" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="${az}" elevation="${el}"/></feDiffuseLighting>`+lv(1,sh));
+const two=(fa,oa,fb,ob,w,k)=>fil(nz(fa,oa,5,0,'a')+'<feColorMatrix in="a" type="matrix" values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1" result="ga"/>'+nz(fb,ob,8,0,'b')+'<feColorMatrix in="b" type="matrix" values="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1" result="gb"/>'+`<feComposite in="ga" in2="gb" operator="arithmetic" k1="0" k2="${w}" k3="${(1-w).toFixed(2)}" k4="0"/>`+lv(k));
+const pat=(w,h,body)=>`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${body}</svg>`;
+const TX={
+ polos:{n:'Polos',f:()=>({})},
+ jeruk:{n:'Kulit Jeruk',f:s=>({svg:lit(.85,2,4,.4+s*3.6,235,55,.82),bm:'soft-light',sz:'256px 256px'})},
+ kuno:{n:'Kertas Kuno',f:s=>({svg:two(.016,4,.9,2,.7,.8+s*1.9),bm:'soft-light',sz:'256px 256px',v:'radial-gradient(ellipse at center,rgba(60,30,0,0) 52%,rgba(60,30,0,'+(.1+s*.32).toFixed(2)+') 100%)'})},
+ pasir:{n:'Pasir',f:s=>({svg:fil(nz(1.3,2,2)+GR+lv(.7+s*2.6)),bm:'soft-light',sz:'256px 256px'})},
+ kanvas:{n:'Kanvas',f:s=>({svg:two('0.8 0.02',3,'0.02 0.8',3,.5,.9+s*2),bm:'soft-light',sz:'256px 256px'})},
+ kulit:{n:'Kulit',f:s=>({svg:lit(.28,3,9,.6+s*4.4,225,50,.77),bm:'soft-light',sz:'256px 256px'})},
+ marmer:{n:'Marmer',f:s=>({svg:fil(nz('0.007 0.014',6,7,'turbulence')+GR+lv(1.2+s*2.2,.28)),bm:'soft-light',sz:'256px 256px'})},
+ kayu:{n:'Serat Kayu',f:s=>({svg:fil(nz('0.006 0.2',5,11)+GR+lv(1+s*2)),bm:'soft-light',sz:'256px 256px'})},
+ karbon:{n:'Karbon',f:s=>{const a=(.1+s*.3).toFixed(2);return{svg:pat(12,12,`<rect width='12' height='12' fill='#000' fill-opacity='${a}'/><rect width='6' height='6' fill='#fff' fill-opacity='${(a*.5).toFixed(2)}'/><rect x='6' y='6' width='6' height='6' fill='#fff' fill-opacity='${(a*.5).toFixed(2)}'/>`),bm:'normal',sz:'12px 12px'}}},
+ milimeter:{n:'Milimeter',f:s=>{const a=(.12+s*.25).toFixed(2);let d='';for(let i=0;i<5;i++)d+=`<path d='M0 ${i*10+.5}H50M${i*10+.5} 0V50' stroke='#888' stroke-opacity='${i?a:(a*1.8).toFixed(2)}' stroke-width='1'/>`;return{svg:pat(50,50,d),bm:'normal',sz:'50px 50px'}}},
+ titik:{n:'Titik',f:s=>({svg:pat(18,18,`<circle cx='9' cy='9' r='1.6' fill='#888' fill-opacity='${(.15+s*.5).toFixed(2)}'/>`),bm:'normal',sz:'18px 18px'})},
+ garis:{n:'Garis Miring',f:s=>({svg:pat(10,10,`<path d='M-1 11L11 -1M-1 1L1 -1M9 11L11 9' stroke='#888' stroke-opacity='${(.12+s*.3).toFixed(2)}' stroke-width='2'/>`),bm:'normal',sz:'10px 10px'})},
+ grid:{n:'Grid',f:s=>({svg:pat(30,30,`<path d='M0 .5H30M.5 0V30' stroke='#888' stroke-opacity='${(.08+s*.22).toFixed(2)}' stroke-width='1'/>`),bm:'normal',sz:'30px 30px'})}
+};
+const PS=[
+ ['Kertas Kuno',{tx:'kuno',ts:65,bg:'#d9c39a',cd:'#ecdcb8',tc:'#3b2a14',ac:'#8a4b1c',h1:'#5b3a1a',h2:'#3a2410',hl:'#e3b04b',ht:'#fbeed2',pa:'#8a5a2b',pb:'#6b421d',pt:'#fdf0d5',ct:1}],
+ ['Pasir Gurun',{tx:'pasir',ts:55,bg:'#e6d3a8',cd:'#f3e6c4',tc:'#3d2f16',ac:'#b4691f',h1:'#b4691f',h2:'#7a4513',hl:'#ffe08a',ht:'#ffffff',pa:'#c9873a',pb:'#a96a24',pt:'#fff8e6',ct:1}],
+ ['Kulit Jeruk',{tx:'jeruk',ts:70,bg:'#f7a531',cd:'#ffc266',tc:'#3a1d00',ac:'#d9480f',h1:'#e8590c',h2:'#b34100',hl:'#fff1b8',ht:'#ffffff',pa:'#e8590c',pb:'#c2410c',pt:'#ffffff',ct:1}],
+ ['Kanvas Biru',{tx:'kanvas',ts:55,bg:'#1b2a41',cd:'#243b55',tc:'#e8eef7',ac:'#4aa3ff',h1:'#0f2038',h2:'#0a1628',hl:'#6cc4ff',ht:'#ffffff',pa:'#2c5282',pb:'#1e3a5f',pt:'#ffffff',ct:1}],
+ ['Marmer Putih',{tx:'marmer',ts:45,bg:'#eceef1',cd:'#fafbfc',tc:'#1c2530',ac:'#2f5d8a',h1:'#2f5d8a',h2:'#1b3a58',hl:'#bfe0ff',ht:'#ffffff',pa:'#3b6ea5',pb:'#2f5d8a',pt:'#ffffff',ct:1}],
+ ['Kayu Jati',{tx:'kayu',ts:60,bg:'#5a3b22',cd:'#7a5233',tc:'#fbefdc',ac:'#e0a24a',h1:'#3b2312',h2:'#25150a',hl:'#f0c070',ht:'#fff3dc',pa:'#8a5a2b',pb:'#5e3a1a',pt:'#fff3dc',ct:1}],
+ ['Karbon Merah',{tx:'karbon',ts:60,bg:'#121212',cd:'#1c1c1e',tc:'#f1f1f1',ac:'#ff3b3b',h1:'#3a0a0a',h2:'#120404',hl:'#ff5a5a',ht:'#ffffff',pa:'#a31515',pb:'#6b0d0d',pt:'#ffffff',ct:0}]
+];
+/* ---------- penyimpanan ---------- */
+const clean=j=>{const o={...DEF};if(j&&typeof j==='object'){CK.forEach(k=>{if(/^#[0-9a-f]{6}$/i.test(j[k]))o[k]=String(j[k]).toLowerCase()});if(TX[j.tx])o.tx=j.tx;const t=+j.ts;if(t>=0&&t<=100)o.ts=Math.round(t);o.ct=j.ct?1:0}return o};
+let S=null,on=false;
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=clean(j)}catch(e){}
+const save=()=>{try{if(S)localStorage.setItem(KEY,JSON.stringify(S));else localStorage.removeItem(KEY)}catch(e){}};
+/* ---------- terapkan ke halaman ---------- */
+const VARS=['--bg','--card','--text','--muted','--line','--ac','--cy','--cr','--acs','--acf','--b1','--b2','--b3','--bs','--bb','--p1','--p2','--fb1','--fb2','--inb','--hd1','--hd2','--hdt','--hdr','--pa','--pb','--pt','--ht','--tx-b','--tx-bs','--tx-bm','--tx-ba','--tx-i','--tx-s','--tx-m'];
+function clear(){VARS.forEach(v=>R.style.removeProperty(v));B.classList.remove('cs','ct')}
+function loginTheme(){let t='electric';try{t=localStorage.getItem('tema2')||t}catch(e){}if(t==='mesin')R.removeAttribute('data-theme');else R.dataset.theme=t}
+function meta(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(R).getPropertyValue('--hd1').trim()||m.content}
+function texOut(s){const t=TX[s.tx]||TX.polos,o=t.f(s.ts/100);return{o,img:o.svg?U(o.svg):'none'}}
+function applyApp(){
+ clear();R.removeAttribute('data-theme');
+ if(S){const s=S,set=(k,v)=>R.style.setProperty(k,v);
+  if(lum(s.bg)>.5)R.dataset.theme='daun';
+  const rgb=h=>h2r(h).join(',');
+  set('--bg',s.bg);set('--card',s.cd);set('--text',s.tc);set('--muted',mix(s.tc,s.bg,.62));set('--line',mix(s.tc,s.bg,.2));
+  set('--ac',s.ac);set('--cy',s.ac);set('--cr',rgb(s.ac));set('--acs',mix(s.ac,s.cd,.18));set('--acf',lum(s.ac)>.4?'#0b0b0b':'#ffffff');
+  set('--b1',mix(s.ac,'#ffffff',.7));set('--b2',s.ac);set('--b3',mix(s.ac,'#000000',.75));set('--bs',mix(s.ac,'#000000',.5));set('--bb',mix(s.ac,'#ffffff',.4));
+  set('--p1',mix(s.cd,'#ffffff',.94));set('--p2',s.cd);set('--fb1',s.cd);set('--fb2',mix(s.cd,s.bg,.5));set('--inb',lum(s.bg)>.5?'rgba(255,255,255,.7)':'rgba(0,0,0,.4)');
+  set('--hd1',s.h1);set('--hd2',s.h2);set('--hdt',s.hl);set('--hdr',rgb(s.hl));set('--pa',s.pa);set('--pb',s.pb);set('--pt',s.pt);set('--ht',s.ht);
+  const {o,img}=texOut(s);
+  set('--tx-i',img);set('--tx-s',o.sz||'auto');set('--tx-m',o.bm||'normal');
+  if(o.v){set('--tx-b',o.v+','+img);set('--tx-bs','100% 100%,'+o.sz);set('--tx-bm','normal,'+o.bm);set('--tx-ba','fixed,scroll')}
+  else{set('--tx-b',img);set('--tx-bs',o.sz||'auto');set('--tx-bm',o.bm||'normal');set('--tx-ba','scroll')}
+  B.classList.add('cs');B.classList.toggle('ct',!!s.ct&&s.tx!=='polos');
+ }
+ meta();
+}
+window.appOn=()=>{on=true;applyApp()};
+window.appOff=()=>{on=false;clear();loginTheme();meta();const p=Q('#as');if(p)p.classList.remove('on')};
+/* ---------- kode untuk situs lain ---------- */
+function code(s){
+ const {o,img}=texOut(s),cardTx=s.ct&&s.tx!=='polos';
+ const bi=o.v?o.v+','+img:img,bs=o.v?'100% 100%,'+o.sz:(o.sz||'auto'),bm=o.v?'normal,'+o.bm:(o.bm||'normal'),ba=o.v?'fixed,scroll':'scroll';
+ const acf=lum(s.ac)>.4?'#0b0b0b':'#ffffff',ln=mix(s.tc,s.bg,.2);
+ return `/* ===== TAMPILAN (dari aplikasi Koperasi) =====
+   Cara pakai di web lain: tempel seluruh kode ini ke <style> atau file .css.
+   body      : latar bertekstur + warna teks
+   .t-kartu  : kartu/panel          .t-pita   : bilah judul kartu
+   .t-header : pita atas (header)   .t-tombol : tombol aksen
+   Ingin memuat lagi di aplikasi? Tempel kode ini di kolom Kode, lalu tekan Terapkan. */
+:root{--t-latar:${s.bg};--t-kartu:${s.cd};--t-teks:${s.tc};--t-aksen:${s.ac};--t-garis:${ln};--t-pita-a:${s.pa};--t-pita-b:${s.pb};--t-pita-teks:${s.pt};--t-head-a:${s.h1};--t-head-b:${s.h2};--t-head-garis:${s.hl};--t-head-teks:${s.ht}}
+body{margin:0;background-color:var(--t-latar);background-image:${bi};background-size:${bs};background-blend-mode:${bm};background-attachment:${ba};color:var(--t-teks)}
+.t-kartu{background-color:var(--t-kartu);${cardTx?`background-image:${img};background-size:${o.sz||'auto'};background-blend-mode:${o.bm||'normal'};`:''}border:1px solid var(--t-garis);border-radius:14px;overflow:hidden}
+.t-pita{background:linear-gradient(180deg,var(--t-pita-a),var(--t-pita-b));color:var(--t-pita-teks);padding:8px 14px;font-weight:700}
+.t-header{background:linear-gradient(135deg,var(--t-head-a),var(--t-head-b));color:var(--t-head-teks);border-bottom:3px solid var(--t-head-garis);padding:10px 14px}
+.t-tombol{background:var(--t-aksen);color:${acf};border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+/*TAMPILAN:${JSON.stringify(s)}*/`;
+}
+function parse(t){const m=/\/\*TAMPILAN:(\{[\s\S]*?\})\*\//.exec(t)||/^\s*(\{[\s\S]*\})\s*$/.exec(t);if(!m)return null;try{return clean(JSON.parse(m[1]))}catch(e){return null}}
+/* ---------- panel pengaturan ---------- */
+let built=false;
+const CL=[['bg','Latar'],['cd','Kartu'],['tc','Teks'],['ac','Aksen / tombol']];
+const CH=[['h1','Awal'],['h2','Akhir'],['hl','Garis & subjudul'],['ht','Teks judul']];
+const CP=[['pa','Awal'],['pb','Akhir'],['pt','Teks']];
+const cin=(k,n)=>`<label class="asc"><span>${n}</span><input type="color" data-k="${k}"></label>`;
+function build(){
+ if(built)return;built=true;
+ const d=document.createElement('div');d.id='as';
+ d.innerHTML=`<div id="asp"><div class="t2"><span>Tampilan halaman</span><button id="asx" aria-label="Tutup">×</button></div>
+<div class="ash">Gaya siap pakai</div><div class="asps">${PS.map((p,i)=>`<button class="chip" data-p="${i}">${p[0]}</button>`).join('')}</div>
+<div class="ash">Tekstur latar</div><div class="astx">${Object.keys(TX).map(k=>`<button data-t="${k}"><span class="sw"></span><b>${TX[k].n}</b></button>`).join('')}</div>
+<label class="asr"><span>Kekuatan tekstur</span><input type="range" id="ass" min="0" max="100"></label>
+<label class="asr"><span>Tekstur juga pada kartu</span><input type="checkbox" id="asct"></label>
+<div class="ash">Warna</div><div class="asg">${CL.map(c=>cin(...c)).join('')}</div>
+<div class="ash">Pita atas (header)</div><div class="asg">${CH.map(c=>cin(...c)).join('')}</div>
+<div class="ash">Pita judul (bilah)</div><div class="asg">${CP.map(c=>cin(...c)).join('')}</div>
+<div class="ash">Kode (salin untuk web lain)</div><textarea id="asco" spellcheck="false"></textarea>
+<div class="asb"><button class="chip on" id="ascp">Salin kode</button><button class="chip" id="asap">Terapkan kode</button><button class="chip" id="asrs">Kembalikan bawaan</button></div><div class="note" id="asmsg"></div></div>`;
+ document.body.appendChild(d);
+ const cur=()=>S||{...DEF};
+ const upd=p=>{S=clean({...cur(),...p});save();if(on)applyApp();sync(true)};
+ d.addEventListener('input',e=>{const t=e.target;if(t.dataset.k)upd({[t.dataset.k]:t.value});else if(t.id==='ass')upd({ts:+t.value});else if(t.id==='asct')upd({ct:t.checked?1:0})});
+ d.addEventListener('change',e=>{if(e.target.id==='ass')paintSw()});
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='asx'){d.classList.remove('on');return}
+  if(b.dataset.p!=null){S=clean(PS[+b.dataset.p][1]);save();if(on)applyApp();sync();paintSw();return}
+  if(b.dataset.t){upd({tx:b.dataset.t});return}
+  if(b.id==='ascp'){const v=Q('#asco').value;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const t=Q('#asco');t.select();document.execCommand('copy')}).then(()=>msg('Kode tersalin.'),()=>msg('Kode tersalin.'));return}
+  if(b.id==='asap'){const s=parse(Q('#asco').value);if(!s){msg('Kode tidak dikenali. Tempel kode lengkap yang berakhiran /*TAMPILAN:{...}*/');return}S=s;save();if(on)applyApp();sync();paintSw();msg('Kode diterapkan.');return}
+  if(b.id==='asrs'){S=null;save();if(on)applyApp();sync();paintSw();msg('Kembali ke tampilan bawaan.')}});
+ addEventListener('keydown',e=>{if(e.key==='Escape')d.classList.remove('on')});
+}
+let mt=0;function msg(t){const m=Q('#asmsg');if(!m)return;m.textContent=t;clearTimeout(mt);mt=setTimeout(()=>m.textContent='',2500)}
+function paintSw(){const s=S||DEF;document.querySelectorAll('#as .astx button').forEach(b=>{const o=(TX[b.dataset.t]||TX.polos).f(s.ts/100),sw=b.firstChild;sw.style.backgroundColor=s.bg;sw.style.backgroundImage=o.svg?U(o.svg):'none';sw.style.backgroundSize=o.sz||'auto';sw.style.backgroundBlendMode=o.bm||'normal'})}
+function sync(skipSw){const s=S||DEF,d=Q('#as');if(!d)return;
+ d.querySelectorAll('input[data-k]').forEach(i=>{if(i.value!==s[i.dataset.k])i.value=s[i.dataset.k]});
+ Q('#ass').value=s.ts;Q('#asct').checked=!!s.ct;
+ d.querySelectorAll('.astx button').forEach(b=>b.classList.toggle('on',b.dataset.t===s.tx));
+ if(document.activeElement!==Q('#asco'))Q('#asco').value=code(s);
+ if(!skipSw)paintSw();else d.querySelectorAll('.astx .sw').forEach(w=>w.style.backgroundColor=s.bg)}
+window.openAS=()=>{build();sync();Q('#as').classList.add('on')};
+})();
 </script></body></html>
