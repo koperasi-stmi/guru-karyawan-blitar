@@ -720,6 +720,7 @@ let acQ=0;new MutationObserver(()=>{if(acQ)return;acQ=requestAnimationFrame(()=>
 (()=>{
 const KEY='tampil',R=document.documentElement,B=document.body,Q=s=>document.querySelector(s);
 const DEF={tx:'grid',ts:50,bg:'#050d0b',cd:'#0a1814',tc:'#d9f5e7',ac:'#3ad6ee',h1:'#0c2622',h2:'#050e0c',hl:'#4de3ff',ht:'#ffffff',pa:'#3ad6ee',pb:'#3ad6ee',pt:'#02161a',ct:0};
+const DEFT={tx:'jeruk',ts:18,bg:'#083602',cd:'#5e5650',tc:'#fbefdc',ac:'#5c3600',h1:'#3b2312',h2:'#25150a',hl:'#f0c070',ht:'#fff3dc',pa:'#664d33',pb:'#1f1105',pt:'#fff3dc',ct:1}; /* TAMPILAN BAWAAN (dipakai bila pengguna belum memilih sendiri) */
 const CK=['bg','cd','tc','ac','h1','h2','hl','ht','pa','pb','pt'];
 const h2r=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const r2h=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
@@ -750,6 +751,8 @@ const TX={
  grid:{n:'Grid',f:s=>({svg:pat(30,30,`<path d='M0 .5H30M.5 0V30' stroke='#888' stroke-opacity='${(.08+s*.22).toFixed(2)}' stroke-width='1'/>`),bm:'normal',sz:'30px 30px'})}
 };
 const PS=[
+ ['Bawaan Koperasi',DEFT],
+ ['Neon Gelap (lama)',DEF],
  ['Kertas Kuno',{tx:'kuno',ts:65,bg:'#d9c39a',cd:'#ecdcb8',tc:'#3b2a14',ac:'#8a4b1c',h1:'#5b3a1a',h2:'#3a2410',hl:'#e3b04b',ht:'#fbeed2',pa:'#8a5a2b',pb:'#6b421d',pt:'#fdf0d5',ct:1}],
  ['Pasir Gurun',{tx:'pasir',ts:55,bg:'#e6d3a8',cd:'#f3e6c4',tc:'#3d2f16',ac:'#b4691f',h1:'#b4691f',h2:'#7a4513',hl:'#ffe08a',ht:'#ffffff',pa:'#c9873a',pb:'#a96a24',pt:'#fff8e6',ct:1}],
  ['Kulit Jeruk',{tx:'jeruk',ts:70,bg:'#f7a531',cd:'#ffc266',tc:'#3a1d00',ac:'#d9480f',h1:'#e8590c',h2:'#b34100',hl:'#fff1b8',ht:'#ffffff',pa:'#e8590c',pb:'#c2410c',pt:'#ffffff',ct:1}],
@@ -760,7 +763,7 @@ const PS=[
 ];
 /* ---------- penyimpanan ---------- */
 const clean=j=>{const o={...DEF};if(j&&typeof j==='object'){CK.forEach(k=>{if(/^#[0-9a-f]{6}$/i.test(j[k]))o[k]=String(j[k]).toLowerCase()});if(TX[j.tx])o.tx=j.tx;const t=+j.ts;if(t>=0&&t<=100)o.ts=Math.round(t);o.ct=j.ct?1:0}return o};
-let S=null,on=false;
+let S=clean(DEFT),on=false;
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=clean(j)}catch(e){}
 const save=()=>{try{if(S)localStorage.setItem(KEY,JSON.stringify(S));else localStorage.removeItem(KEY)}catch(e){}};
 /* ---------- terapkan ke halaman ---------- */
@@ -839,7 +842,7 @@ function build(){
   if(b.dataset.t){upd({tx:b.dataset.t});return}
   if(b.id==='ascp'){const v=Q('#asco').value;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const t=Q('#asco');t.select();document.execCommand('copy')}).then(()=>msg('Kode tersalin.'),()=>msg('Kode tersalin.'));return}
   if(b.id==='asap'){const s=parse(Q('#asco').value);if(!s){msg('Kode tidak dikenali. Tempel kode lengkap yang berakhiran /*TAMPILAN:{...}*/');return}S=s;save();if(on)applyApp();sync();paintSw();msg('Kode diterapkan.');return}
-  if(b.id==='asrs'){S=null;save();if(on)applyApp();sync();paintSw();msg('Kembali ke tampilan bawaan.')}});
+  if(b.id==='asrs'){S=clean(DEFT);try{localStorage.removeItem(KEY)}catch(x){}if(on)applyApp();sync();paintSw();msg('Kembali ke tampilan bawaan.')}});
  addEventListener('keydown',e=>{if(e.key==='Escape')d.classList.remove('on')});
 }
 let mt=0;function msg(t){const m=Q('#asmsg');if(!m)return;m.textContent=t;clearTimeout(mt);mt=setTimeout(()=>m.textContent='',2500)}
