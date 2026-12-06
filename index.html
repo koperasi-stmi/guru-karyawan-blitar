@@ -171,7 +171,8 @@ body,.win,.wh,.wsc{color:#000!important;background:#fff!important;box-shadow:non
  background:linear-gradient(180deg,var(--dg1),var(--dg2) 50%,var(--dg1));box-shadow:inset 0 11px 10px -8px #000,inset 0 -11px 10px -8px #000,0 0 0 1px rgba(var(--cr),.3)}
 .dgc::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(var(--cr),.14)}
 .dgc b{font:700 30px/1 "Courier New",monospace;color:var(--dgt);text-shadow:0 0 10px var(--dgt);display:block}
-.dgc:not(.on) b::before{content:"0";color:var(--dgt);opacity:.16;text-shadow:none}
+.dgc:not(.on) b::before{content:"0";color:var(--dgt);opacity:.3;text-shadow:none}
+.dgc:not(.on) b[data-d]::before{content:attr(data-d)}
 .dgc.rl b{animation:roll .17s cubic-bezier(.2,.8,.3,1)}
 .dgc.act{box-shadow:inset 0 11px 10px -8px #000,inset 0 -11px 10px -8px #000,0 0 0 1px var(--cy),0 0 12px rgba(var(--cr),.55)}
 #pnw:not(:focus-within) .dgc.act{box-shadow:inset 0 11px 10px -8px #000,inset 0 -11px 10px -8px #000,0 0 0 1px rgba(var(--cr),.3)}
@@ -572,6 +573,8 @@ $('#pin').addEventListener('beforeinput',e=>{const p=e.target;if(e.inputType==='
 $('#pin').addEventListener('keyup',pinSync);document.addEventListener('selectionchange',()=>{if(document.activeElement===$('#pin'))pinSync()});
 $('#pin').addEventListener('input',pinSync);$('#pin').addEventListener('focus',pinSync);$('#pin').addEventListener('blur',pinSync);
 $('#sp').addEventListener('change',e=>{$('#pin').type=e.target.checked?'text':'password';pinSync()});pinSync();
+/* angka 0 di kotak PIN yang kosong berputar 0-9; setelah diisi, kotaknya diam */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let t=0;setInterval(()=>{const lg=$('#lg');if(lg.classList.contains('hide')||document.hidden)return;t++;[...$('#dg').children].forEach((c,i)=>{if(!c.classList.contains('on'))c.firstChild.dataset.d=(t+i*3)%10})},90)})();
 function chart(){const W=640,H=200,L=8,T=14,B=26,max=Math.max(...R.map(r=>Math.max(r.tot,r.p)),1),x=i=>L+i*(W-2*L)/11,y=v=>T+(H-T-B)*(1-v/max);
 const line=(f,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${R.map((r,i)=>x(i)+','+y(f(r))).join(' ')}"/>`;
 return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik simpanan dan pinjaman per bulan">
