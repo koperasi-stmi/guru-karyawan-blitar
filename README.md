@@ -85,6 +85,7 @@ Menu **Neraca Lajur** (ringkas, dihitung aplikasi: Neraca Awal, Mutasi, Neraca A
 - Angka mengikuti Excel per akhir tahun buku dan tidak berubah saat tombol bulan diganti. Nama akun, urutan akun, dan tanda tangan juga mengikuti Excel; kalau ada akun baru di sheet `N Lajur` (baris 7 sampai sebelum baris JUMLAH), akun itu otomatis ikut.
 - Cetak: tombol **Cetak laporan ini** mencetak satu halaman A4 **landscape** (tujuh blok kolom muat dalam satu halaman). Di paket RAT, Neraca Lajur Lengkap menjadi halaman terakhir (lampiran), jadi paket RAT sekarang 10 halaman. Pakai Chrome atau Edge supaya halaman landscape otomatis; di browser yang belum mendukung, pilih orientasi Landscape secara manual di dialog cetak.
 - Jumlah Neraca Akhir juga dicatat di Riwayat Update.
+- Margin halaman cetak diatur lewat isi halaman (bukan margin kertas), supaya tanggal, jam, dan alamat web yang biasanya dicetak browser di kepala dan kaki halaman tidak ikut muncul di PDF. Kalau di browser tertentu masih muncul, hilangkan centang "Headers and footers" (Header dan footer) di dialog cetak.
 
 ### Rekonsiliasi Kas
 
