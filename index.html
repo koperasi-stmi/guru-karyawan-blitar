@@ -389,10 +389,10 @@ td{border-bottom-color:var(--sep)}
 .dgc,.dgc:not(.act),#pnw:not(:focus-within) .dgc.act{animation:none!important}
 #pnw:focus-within .dgc.act::before{animation:none}
 #dg{position:relative;overflow:hidden}
-#dg::after{content:"";position:absolute;left:0;top:calc(50% - 7px);width:38%;height:14px;pointer-events:none;z-index:3;border-radius:50%;
- background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0,var(--cy) 18%,rgba(var(--cr),.45) 45%,transparent 72%);
- filter:blur(.6px);opacity:0;transform:translateX(-110%);animation:sinar .8s ease-in-out infinite}
-@keyframes sinar{0%{transform:translateX(-110%);opacity:0}4%{opacity:1}30%{opacity:1}37%,100%{transform:translateX(265%);opacity:0}}
+#dg::after{content:"";position:absolute;left:0;top:calc(50% - 1.5px);width:70%;height:3px;pointer-events:none;z-index:3;border-radius:2px;
+ background:linear-gradient(90deg,transparent 0,rgba(var(--cr),.35) 35%,var(--cy) 75%,rgba(255,255,255,.95) 96%,transparent 100%);
+ box-shadow:0 0 6px rgba(var(--cr),.8);opacity:0;transform:translateX(-110%);animation:sinar .8s ease-in-out infinite}
+@keyframes sinar{0%{transform:translateX(-110%);opacity:0}.5%{opacity:1}7%{opacity:1}7.5%,100%{transform:translateX(160%);opacity:0}}
 @media (prefers-reduced-motion:reduce){#dg::after{animation:none;opacity:0}}
 
 /* ===== Tombol MASUK: kecil, futuristik, tampak 3D ===== */
