@@ -391,7 +391,7 @@ td{border-bottom-color:var(--sep)}
 #dg{position:relative;overflow:hidden}
 #dg::after{content:"";position:absolute;left:0;top:calc(50% - 7px);width:38%;height:14px;pointer-events:none;z-index:3;border-radius:50%;
  background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0,var(--cy) 18%,rgba(var(--cr),.45) 45%,transparent 72%);
- filter:blur(.6px);opacity:0;transform:translateX(-110%);animation:sinar 2.4s ease-in-out infinite}
+ filter:blur(.6px);opacity:0;transform:translateX(-110%);animation:sinar .8s ease-in-out infinite}
 @keyframes sinar{0%{transform:translateX(-110%);opacity:0}4%{opacity:1}30%{opacity:1}37%,100%{transform:translateX(265%);opacity:0}}
 @media (prefers-reduced-motion:reduce){#dg::after{animation:none;opacity:0}}
 
