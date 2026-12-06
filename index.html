@@ -429,11 +429,14 @@ function showL(all){const t=$('#no').value.trim().toLowerCase(),ks=Object.keys(D
 const f=all||!t||ex?ks:/^\d+$/.test(t)?ks.filter(k=>k.startsWith(t)):ks.filter(k=>nlbl(k).toLowerCase().includes(t));hi=-1;
 if(!f.length){closeL();return}
 $('#nl').innerHTML=f.map(k=>`<li role="option" data-k="${k}">${esc(nlbl(k))}</li>`).join('');$('#nl').classList.remove('hide');$('#nl').scrollTop=0;$('#no').setAttribute('aria-expanded','true')}
-function pick(k){$('#no').value=nlbl(k);closeL();lbl();$('#pin').focus()}
+function pick(k){$('#no').value=nlbl(k);$('#no').dataset.f='1';closeL();lbl();$('#pin').focus()}
 function nameHint(){const n=$('#no'),t=n.value.trim(),h=$('#nh');if(t==='0'&&ADM){n.value='admin';closeL();h.classList.add('hide');$('#pin').focus();return}const k=/^\d+$/.test(t)&&DB[t]&&ROSTER&&ROSTER[t]?t:'';h.textContent=k?'→ '+ROSTER[k]:'';h.classList.toggle('hide',!k)}
 function fillName(){const n=$('#no'),t=n.value.trim();if(/^\d+$/.test(t)&&DB[t]&&ROSTER&&ROSTER[t])n.value=nlbl(t);nameHint();lbl()}
-function fillNo(){const n=$('#no'),l=$('#nl');n.addEventListener('input',nameHint);n.addEventListener('blur',fillName);
-n.addEventListener('focus',()=>showL(false));n.addEventListener('input',()=>showL(false));
+function fillNo(){const n=$('#no'),l=$('#nl');n.addEventListener('input',()=>{delete n.dataset.f;nameHint()});n.addEventListener('blur',fillName);
+const kosong=()=>{n.value='';delete n.dataset.f;nameHint();lbl()};
+n.addEventListener('focus',()=>{if(n.value)kosong();showL(false)});
+n.addEventListener('click',()=>{if(n.dataset.f){kosong();showL(false)}});
+n.addEventListener('input',()=>showL(false));
 $('#nb').addEventListener('click',()=>{n.blur();if(l.classList.contains('hide')){showL(true);$('.cb').scrollIntoView({block:'start',behavior:'smooth'})}else closeL()});
 l.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(li.dataset.k)});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cb'))closeL()});
