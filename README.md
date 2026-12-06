@@ -71,11 +71,20 @@ Dropdown **Rekap Keuangan** berisi Tampilan awal dan sepuluh pilihan, dikelompok
 
 Tombol **Laporan Keuangan** di bilah admin membuka dropdown daftar laporan. Sebelum ada yang dipilih, tidak ada laporan yang tampil. Pilih salah satu, maka hanya laporan itu yang ditampilkan; tekan tombol Laporan Keuangan lagi untuk memilih laporan lain.
 
-Isi menu: **Neraca Lajur**, **Komparatif**, **Rugi-Laba (Hasil Usaha)**, **Neraca**, **Arus Kas**, **Perubahan Ekuitas**, **Pembagian SHU**, **Rencana Laba Rugi (RK dan RAPB)**, **Lampiran RAPB**, **Rekonsiliasi Kas**, dan **Pemeriksaan silang dengan Excel**.
+Isi menu: **Neraca Lajur**, **Neraca Lajur Lengkap (sesuai Excel)**, **Komparatif**, **Rugi-Laba (Hasil Usaha)**, **Neraca**, **Arus Kas**, **Perubahan Ekuitas**, **Pembagian SHU**, **Rencana Laba Rugi (RK dan RAPB)**, **Lampiran RAPB**, **Rekonsiliasi Kas**, dan **Pemeriksaan silang dengan Excel**.
 
 - Pilihan bulan (Jan sampai Des) berlaku untuk semua laporan dan tetap ada saat berpindah laporan.
 - **Neraca Lajur** menampilkan neraca awal, mutasi, dan neraca akhir (debet dan kredit) dari angka yang sama dengan Neraca. **Komparatif** membandingkan angka tahun berjalan dengan akhir tahun lalu, lengkap dengan selisih dan persentase.
 - Tombol **Cetak paket laporan (RAT) / simpan PDF** tetap mencetak paket lengkap (sampul sampai Rencana Laba Rugi dan Lampiran RAPB), apa pun laporan yang sedang dipilih di layar.
+
+### Neraca Lajur Lengkap (sesuai Excel)
+
+Menu **Neraca Lajur** (ringkas, dihitung aplikasi: Neraca Awal, Mutasi, Neraca Akhir untuk 16 akun neraca) tetap ada. Di sebelahnya ada **Neraca Lajur Lengkap (sesuai Excel)**, yang menampilkan sheet `N Lajur` apa adanya: semua akun (termasuk Jasa Anggota, Jasa Pengurus, Dana Kes. Karyawan, SHU Tahun Lalu / Berjalan, Jasa Simpan Pinjam, ATK, Pajak, Pengeluaran, dst) dan tujuh blok kolom Debet/Kredit: **Awal, Perubahan, Percobaan, Sisa, Adjustment, Rugi/Laba, Akhir**, lengkap dengan baris JUMLAH, pengecekan seimbang tiap blok, dan kolom tanda tangan (Pengawas 1 dan 2, Ketua, Bendahara, Sekretaris).
+
+- Angkanya dibaca `tambah_laporan.py` dari sheet `N Lajur` lalu disimpan terenkripsi di `data.js` (kunci `nlx`). Jadi setelah file ini diperbarui, jalankan `jalankan_laporan.bat` (atau `python3 tambah_laporan.py 2026.xlsm`) dan upload `data.js`. Sebelum itu dijalankan, menu ini hanya menampilkan petunjuk "Data belum ada".
+- Angka mengikuti Excel per akhir tahun buku dan tidak berubah saat tombol bulan diganti. Nama akun, urutan akun, dan tanda tangan juga mengikuti Excel; kalau ada akun baru di sheet `N Lajur` (baris 7 sampai sebelum baris JUMLAH), akun itu otomatis ikut.
+- Cetak: tombol **Cetak laporan ini** mencetak satu halaman A4 **landscape** (tujuh blok kolom muat dalam satu halaman). Di paket RAT, Neraca Lajur Lengkap menjadi halaman terakhir (lampiran), jadi paket RAT sekarang 10 halaman. Pakai Chrome atau Edge supaya halaman landscape otomatis; di browser yang belum mendukung, pilih orientasi Landscape secara manual di dialog cetak.
+- Jumlah Neraca Akhir juga dicatat di Riwayat Update.
 
 ### Rekonsiliasi Kas
 
@@ -93,7 +102,7 @@ Semua angka rupiah di dalam tabel (laporan, rekap, tabel anggota) tampil seperti
 
 ### Rencana Laba Rugi (RK dan RAPB)
 
-Menu Laporan Keuangan memuat **Rencana Laba Rugi**: realisasi tahun berjalan (dihitung dari data anggota) dibanding rencana tahun depan dan rencana tahun berjalan (dibaca dari sheet Rencana R-L di Excel), lengkap dengan kolom capaian. Ada juga **Lampiran RAPB**: rincian rencana pengeluaran per kelompok (dari sheet Ren. Peng) dan perbandingannya dengan pengeluaran riil (dari sheet Riil Peng). Keduanya ikut tercetak di paket RAT (9 halaman). Jalankan `jalankan_laporan.bat` lagi kalau sheet itu berubah.
+Menu Laporan Keuangan memuat **Rencana Laba Rugi**: realisasi tahun berjalan (dihitung dari data anggota) dibanding rencana tahun depan dan rencana tahun berjalan (dibaca dari sheet Rencana R-L di Excel), lengkap dengan kolom capaian. Ada juga **Lampiran RAPB**: rincian rencana pengeluaran per kelompok (dari sheet Ren. Peng) dan perbandingannya dengan pengeluaran riil (dari sheet Riil Peng). Keduanya ikut tercetak di paket RAT (sekarang 10 halaman, lihat bagian Neraca Lajur Lengkap). Jalankan `jalankan_laporan.bat` lagi kalau sheet itu berubah.
 
 ### Menu Home untuk anggota
 
