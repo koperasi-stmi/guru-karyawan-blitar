@@ -735,7 +735,12 @@ hl.onclick=()=>{sh(false);out()};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#huo,#hul'))sh(false)});
 const hd=$('#hd'),hh=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');hh();addEventListener('resize',hh);addEventListener('load',hh);if(window.ResizeObserver)new ResizeObserver(hh).observe(hd)})();
 fillNo();['input','change'].forEach(e=>$('#no').addEventListener(e,lbl));try{const sv=localStorage.getItem('no');if(sv&&DB[sv])$('#no').value=nlbl(sv)}catch(e){}lbl();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let upShown=0;navigator.serviceWorker.addEventListener('message',e=>{if(e.data!=='upd'||upShown)return;upShown=1;
+const d=document.createElement('div');d.setAttribute('role','status');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);color:var(--text);border:1px solid var(--cy);box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:13.5px';
+d.innerHTML='<span style="flex:1">Versi baru tersedia.</span><button style="border:0;border-radius:99px;padding:7px 14px;font-weight:700;background:var(--cy);color:var(--acf)">Muat ulang</button><button aria-label="Tutup" style="border:0;background:none;color:var(--muted);font-size:20px;line-height:1">×</button>';
+const b=d.querySelectorAll('button');b[0].onclick=()=>location.reload();b[1].onclick=()=>d.remove();document.body.appendChild(d)})}
 (()=>{const bn=$('#ib'),tx=$('#ibt'),go=$('#ibg'),x=$('#ibx');let ev=null;
 const stand=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ua=navigator.userAgent;
 let hid=0,inst=0;try{if(stand)localStorage.setItem('inst','1');hid=+localStorage.getItem('ibx')||0;inst=localStorage.getItem('inst')}catch(e){}
