@@ -339,7 +339,7 @@ else if(e.key==='Escape'||e.key==='Tab'){if(e.key==='Tab')fillName();closeL()}})
 function resolveNo(){const t=$('#no').value.trim().replace(/\s+/g,' ');if(!t)return'';if(t==='0'||/^admin$/i.test(t))return ADM?AD:'';
 const ks=Object.keys(DB);let k=ks.find(x=>nlbl(x).toLowerCase()===t.toLowerCase());if(k)return k;
 const m=t.match(/^(\d+)\s*(?:[–-].*)?$/);return m&&DB[m[1]]?m[1]:''}
-function pinSync(){const p=$('#pin'),v=p.value.toUpperCase(),show=p.type==='text',cs=[...$('#dg').children];cs.forEach((c,i)=>{const ch=v[i]||'',b=c.firstChild,old=c.dataset.v||'';b.textContent=ch?(show?ch:'\u2022'):'';c.classList.toggle('on',!!ch);c.classList.toggle('act',v.length<cs.length&&i===v.length);if(ch!==old){c.dataset.v=ch;c.classList.remove('rl');if(ch){void c.offsetWidth;c.classList.add('rl')}}})}
+function pinSync(){const p=$('#pin'),v=p.value.toUpperCase(),show=p.type==='text',cs=[...$('#dg').children];let ai=v.length<cs.length?v.length:-1;if(document.activeElement===p&&p.selectionStart!=null&&p.selectionStart<v.length)ai=p.selectionStart;cs.forEach((c,i)=>{const ch=v[i]||'',b=c.firstChild,old=c.dataset.v||'';b.textContent=ch?(show?ch:'\u2022'):'';c.classList.toggle('on',!!ch);c.classList.toggle('act',i===ai);if(ch!==old){c.dataset.v=ch;c.classList.remove('rl');if(ch){void c.offsetWidth;c.classList.add('rl')}}})}
 function lbl(){const a=resolveNo()===AD,p=$('#pin');$('#pnw').classList.toggle('adm',a);$('#pl').textContent=a?'Kata sandi admin':'PIN';p.autocapitalize=a?'off':'characters';if(a)p.removeAttribute('maxlength');else p.maxLength=4;pinSync()}
 async function admKey(pw){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw+':ADMIN'),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(ADM.s),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -554,6 +554,10 @@ else{const r=DB[no];if(!r)throw 0;D=await dec(r,no,pin);R=calc(D);sel=11;fail=0;
 catch(e){ADMK=null;{const w=$('#pnw');w.classList.add('bad');setTimeout(()=>w.classList.remove('bad'),700)}fail++;if(fail>=5){lockT=Date.now()+30000;fail=0}$('#er').textContent=adm?'Kata sandi admin tidak cocok.':'Nama atau PIN tidak cocok.'}
 b.disabled=false;b.textContent='Masuk'};
 $('#pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+/* PIN bisa diedit: ketuk kotak mana pun untuk memilih karakternya, lalu ketik ulang / hapus; panah kiri-kanan juga berfungsi */
+$('#pin').addEventListener('click',e=>{const p=e.target;if($('#pnw').classList.contains('adm'))return;const cs=[...$('#dg').children];let i=cs.findIndex(c=>e.clientX<c.getBoundingClientRect().right+3.5);if(i<0)i=cs.length-1;setTimeout(()=>{const n=p.value.length;if(i<n)p.setSelectionRange(i,i+1);else p.setSelectionRange(n,n);pinSync()},0)});
+$('#pin').addEventListener('beforeinput',e=>{const p=e.target;if(e.inputType==='insertText'&&!$('#pnw').classList.contains('adm')&&p.value.length>=4&&p.selectionStart===p.selectionEnd&&p.selectionStart<4)p.setSelectionRange(p.selectionStart,p.selectionStart+1)});
+$('#pin').addEventListener('keyup',pinSync);document.addEventListener('selectionchange',()=>{if(document.activeElement===$('#pin'))pinSync()});
 $('#pin').addEventListener('input',pinSync);$('#pin').addEventListener('focus',pinSync);$('#pin').addEventListener('blur',pinSync);
 $('#sp').addEventListener('change',e=>{$('#pin').type=e.target.checked?'text':'password';pinSync()});pinSync();
 function chart(){const W=640,H=200,L=8,T=14,B=26,max=Math.max(...R.map(r=>Math.max(r.tot,r.p)),1),x=i=>L+i*(W-2*L)/11,y=v=>T+(H-T-B)*(1-v/max);
