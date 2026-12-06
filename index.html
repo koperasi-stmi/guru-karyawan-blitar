@@ -425,10 +425,12 @@ const AD='admin';
 const nlbl=k=>ROSTER&&ROSTER[k]?k+' – '+ROSTER[k]:k;
 let hi=-1;
 function closeL(){$('#nl').classList.add('hide');$('#no').setAttribute('aria-expanded','false');hi=-1}
+function rankN(ks,t){const nm=k=>(ROSTER&&ROSTER[k]||'').toLowerCase(),r=k=>{const n=nm(k);if(n.startsWith(t))return 0;if(n.split(/[\s.,()\/-]+/).some(w=>w&&w.startsWith(t)))return 1;if(n.includes(t))return 2;return nlbl(k).toLowerCase().includes(t)?3:9};
+return ks.map((k,i)=>[k,r(k),i]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])}
 function showL(all){const t=$('#no').value.trim().toLowerCase(),ks=Object.keys(DB).sort((a,b)=>a-b),ex=ks.some(k=>nlbl(k).toLowerCase()===t);
-const f=all||!t||ex?ks:/^\d+$/.test(t)?ks.filter(k=>k.startsWith(t)):ks.filter(k=>nlbl(k).toLowerCase().includes(t));hi=-1;
+const f=all||!t||ex?ks:/^\d+$/.test(t)?ks.filter(k=>k.startsWith(t)):rankN(ks,t);hi=-1;
 if(!f.length){closeL();return}
-$('#nl').innerHTML=f.map(k=>`<li role="option" data-k="${k}">${esc(nlbl(k))}</li>`).join('');$('#nl').classList.remove('hide');$('#nl').scrollTop=0;$('#no').setAttribute('aria-expanded','true')}
+$('#nl').innerHTML=f.map(k=>`<li role="option" data-k="${k}">${esc(nlbl(k))}</li>`).join('');$('#nl').classList.remove('hide');$('#nl').scrollTop=0;if(t&&!all&&!ex&&!/^\d+$/.test(t)){hi=0;$('#nl').firstChild.classList.add('on')}$('#no').setAttribute('aria-expanded','true')}
 function pick(k){$('#no').value=nlbl(k);$('#no').dataset.f='1';closeL();lbl();$('#pin').focus()}
 function nameHint(){const n=$('#no'),t=n.value.trim(),h=$('#nh');if(t==='0'&&ADM){n.value='admin';closeL();h.classList.add('hide');$('#pin').focus();return}const k=/^\d+$/.test(t)&&DB[t]&&ROSTER&&ROSTER[t]?t:'';h.textContent=k?'→ '+ROSTER[k]:'';h.classList.toggle('hide',!k)}
 function fillName(){const n=$('#no'),t=n.value.trim();if(/^\d+$/.test(t)&&DB[t]&&ROSTER&&ROSTER[t])n.value=nlbl(t);nameHint();lbl()}
