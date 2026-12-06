@@ -360,17 +360,15 @@ td{border-bottom-color:var(--sep)}
 .ih .ir,.ih .dk,.ih .pg{border-top-color:var(--sep)}
 }
 
-/* ===== Animasi kotak PIN: merata di keempat kotak + kilatan mengkilat ===== */
-@keyframes glw{0%,30%,100%{box-shadow:inset 0 11px 10px -8px #000,inset 0 -11px 10px -8px #000,0 0 0 1px rgba(var(--cr),.3)}
- 10%,20%{box-shadow:inset 0 11px 10px -8px #000,inset 0 -11px 10px -8px #000,0 0 0 1px var(--cy),0 0 14px rgba(var(--cr),.8)}}
-@keyframes shn{0%,60%{background-position:-150% 0,0 0}95%,100%{background-position:250% 0,0 0}}
-.dgc{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%) no-repeat,linear-gradient(180deg,var(--dg1),var(--dg2) 50%,var(--dg1));background-size:60% 100%,100% 100%;background-position:-150% 0,0 0;animation:shn 7.2s ease-in-out infinite}
-.dgc:not(.act),#pnw:not(:focus-within) .dgc.act{animation:glw 3.6s ease-in-out infinite,shn 7.2s ease-in-out infinite}
-.dgc:nth-child(1){animation-delay:0s!important}
-.dgc:nth-child(2){animation-delay:.45s!important}
-.dgc:nth-child(3){animation-delay:.9s!important}
-.dgc:nth-child(4){animation-delay:1.35s!important}
-@media (prefers-reduced-motion:reduce){.dgc{animation:none!important}}
+/* ===== Kotak PIN: animasi lama dimatikan (kecuali rolling angka); sinar horizontal di tengah bergerak kiri -> kanan ===== */
+.dgc,.dgc:not(.act),#pnw:not(:focus-within) .dgc.act{animation:none!important}
+#pnw:focus-within .dgc.act::before{animation:none}
+#dg{position:relative;overflow:hidden}
+#dg::after{content:"";position:absolute;left:0;top:calc(50% - 7px);width:38%;height:14px;pointer-events:none;z-index:3;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0,var(--cy) 18%,rgba(var(--cr),.45) 45%,transparent 72%);
+ filter:blur(.6px);opacity:0;transform:translateX(-110%);animation:sinar 3.2s ease-in-out infinite}
+@keyframes sinar{0%{transform:translateX(-110%);opacity:0}8%{opacity:1}62%{opacity:1}72%,100%{transform:translateX(265%);opacity:0}}
+@media (prefers-reduced-motion:reduce){#dg::after{animation:none;opacity:0}}
 </style></head><body><header id="hd"><img src="logo-koperasi.png" alt="Logo SMK Islam Blitar"><div><b>KOPERASI GURU &amp; KARYAWAN</b><span>STM ISLAM BLITAR</span></div><button id="thb" aria-label="Pilih tema" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button><div id="hu" class="hide"><span id="hno" class="hide"></span><span id="hun" data-fit="11" data-min="7"></span><button id="huo" aria-label="Menu akun" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div><button id="hul" class="hide"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Keluar</button></header>
 <div id="tb" class="hide"></div>
 <div class="w">
