@@ -738,7 +738,7 @@ let acQ=0;new MutationObserver(()=>{if(acQ)return;acQ=requestAnimationFrame(()=>
 (()=>{
 const KEY='tampil',R=document.documentElement,B=document.body,Q=s=>document.querySelector(s);
 const DEF={tx:'grid',ts:50,bg:'#050d0b',cd:'#0a1814',tc:'#d9f5e7',ac:'#3ad6ee',h1:'#0c2622',h2:'#050e0c',hl:'#4de3ff',ht:'#ffffff',pa:'#3ad6ee',pb:'#3ad6ee',pt:'#02161a',ct:0};
-const DEFT={tx:'jeruk',ts:18,bg:'#083602',cd:'#5e5650',tc:'#fbefdc',ac:'#5c3600',h1:'#3b2312',h2:'#25150a',hl:'#f0c070',ht:'#fff3dc',pa:'#664d33',pb:'#1f1105',pt:'#fff3dc',ct:1}; /* TAMPILAN BAWAAN (dipakai bila pengguna belum memilih sendiri) */
+const DEFT={tx:'jeruk',ts:96,bg:'#083602',cd:'#5e5650',tc:'#fbefdc',ac:'#5c3600',h1:'#3b2312',h2:'#25150a',hl:'#f0c070',ht:'#fff3dc',pa:'#664d33',pb:'#1f1105',pt:'#fff3dc',ct:1}; /* TAMPILAN BAWAAN (dipakai bila pengguna belum memilih sendiri) */
 const CK=['bg','cd','tc','ac','h1','h2','hl','ht','pa','pb','pt'];
 const h2r=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 const r2h=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
