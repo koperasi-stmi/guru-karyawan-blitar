@@ -117,14 +117,14 @@ box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 50%,#000),0 5px 7px rgba(0,0,0,.2
 .cover{display:none}.ttd{display:none;justify-content:space-around;margin-top:40px;text-align:center}
 @media print{:root{--bg:#fff!important;--card:#fff!important;--text:#000!important;--muted:#444!important;--line:#999!important;--ac:#1f7a4d!important;--acs:#fff!important;--wr:#900!important;--wrs:#fff!important;color-scheme:light!important}
 body,.win,.wh,.wsc{color:#000!important;background:#fff!important;box-shadow:none!important}.wt{background:#fff!important;color:#000!important;border-bottom:2px solid #000;padding-left:0!important}.win{break-after:page;page-break-after:always;border:0!important;margin:0!important}
-.cover{display:block!important;text-align:center;padding:110px 20px}.cover h1{font-size:28px;margin:0 0 14px}.cover p{margin:8px 0;font-size:16px}.ttd{display:flex!important}.lp td,.lp th{font-size:12px;padding:3px 8px!important}tr{break-inside:avoid}@page{size:A4;margin:0}}
+.cover{display:block!important;text-align:center;padding:110px 20px}.cover h1{font-size:28px;margin:0 0 14px}.cover p{margin:8px 0;font-size:16px}.ttd{display:flex!important}.lp td,.lp th{font-size:12px;padding:3px 8px!important}tr{break-inside:avoid}@page{size:215.9mm 330mm;margin:0}}
 .pkg{display:none}.lbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.lbar .chip{font-family:inherit}
 .lmenu{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
 .lmenu .lg1{padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--acf,#fff);background:var(--ac)}
 .lmenu .mi{display:flex;gap:6px;width:calc(100% - 30px);margin:0 8px 0 22px;text-align:left;padding:9px 10px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:13px;line-height:1.3;cursor:pointer}.lmenu .lg1+.mi{border-top:0}.lmenu .mi .no{flex:none;min-width:1.5em;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}.lmenu .lg1+.mi{margin-top:4px}.lmenu .mi:has(+.lg1),.lmenu .mi:last-child{margin-bottom:4px}
 .lmenu .mi.on{background:var(--acs);color:var(--text);font-weight:700;box-shadow:inset 4px 0 0 var(--ac)}.lmenu .mi.on .no{color:var(--ac)}
 @media print{.pkg{display:block}}
-@page lajur{size:A4 landscape;margin:0}
+@page lajur{size:330mm 215.9mm;margin:0}
 table.lx{min-width:1180px;width:max-content}table.lx td,table.lx th{font-size:11.5px;white-space:nowrap;padding:5px 6px}table.lx th{text-align:center}table.lx td.nm{text-align:left}table.lx td.nm+td.nm{min-width:170px}
 table.lx tr td:nth-child(n+3):nth-child(odd){border-left:1px solid var(--line)}table.lx th[colspan]{border-left:1px solid var(--line)}table.lx tr:nth-child(2) th:nth-child(odd){border-left:1px solid var(--line)}
 .ttd.t5{flex-wrap:wrap;gap:6px 0}.ttd.t5 .tt0{flex:0 0 100%;text-align:right;margin-bottom:6px}.ttd.t5>div:not(.tt0){flex:1 1 18%}
@@ -867,14 +867,15 @@ const TH=[["mesin", "Mesin Cyan", "dark", "#050d0b", "#4de3ff", "#0c2622"], ["el
 const r=document.documentElement,ts=document.getElementById('ts'),tp=document.getElementById('tp');
 let cur=r.dataset.theme;if(!TH.some(t=>t[0]===cur))cur='mesin';
 function apply(id){cur=id;if(id==='mesin')delete r.dataset.theme;else r.dataset.theme=id;
-const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--hd1').trim();
+window.barPaint&&barPaint();
 try{localStorage.setItem('tema2',id)}catch(e){}}
 function draw(){tp.innerHTML='<div class="t2"><span>Pilih tema</span><button id="tx2" aria-label="Tutup">\u00d7</button></div><div class="tg2">'+
-TH.map(t=>`<button class="th ${t[0]===cur?'on':''}" data-t="${t[0]}"><span class="pv" style="background:linear-gradient(135deg,${t[3]} 0 45%,${t[5]} 45% 62%,${t[4]} 62% 100%)"></span><b>${t[1]}</b><small>${t[2]==='dark'?'Gelap':'Terang'}</small></button>`).join('')+'</div><div class="t2" style="margin-top:16px"><span>Motif header</span></div><div class="hmr">'+window.hmChips()+'</div>'}
+TH.map(t=>`<button class="th ${t[0]===cur?'on':''}" data-t="${t[0]}"><span class="pv" style="background:linear-gradient(135deg,${t[3]} 0 45%,${t[5]} 45% 62%,${t[4]} 62% 100%)"></span><b>${t[1]}</b><small>${t[2]==='dark'?'Gelap':'Terang'}</small></button>`).join('')+'</div><div class="t2" style="margin-top:16px"><span>Motif header</span></div><div class="hmr">'+window.hmChips()+'</div><div class="t2" style="margin-top:16px"><span>Warna bilah atas browser</span></div><div class="hmr">'+window.barChips()+'</div>'}
 document.getElementById('thb').onclick=()=>{if(document.body.classList.contains('in')){window.openAS&&openAS();return}draw();ts.classList.add('on')};
 ts.onclick=e=>{const b=e.target.closest('button');if(e.target===ts||(b&&b.id==='tx2')){ts.classList.remove('on');return}
 if(b&&b.dataset.t){apply(b.dataset.t);draw()}
-if(b&&b.dataset.hm){setHm(b.dataset.hm)}};
+if(b&&b.dataset.hm){setHm(b.dataset.hm)}
+if(b&&b.dataset.bar){setBar(b.dataset.bar)}};
 addEventListener('keydown',e=>{if(e.key==='Escape')ts.classList.remove('on')});
 if(cur==='mesin')delete r.dataset.theme;apply(cur);
 })();
@@ -960,7 +961,7 @@ const save=()=>{try{if(S)localStorage.setItem(KEY,JSON.stringify(S));else localS
 const VARS=['--bg','--card','--text','--muted','--line','--ac','--cy','--cr','--acs','--acf','--b1','--b2','--b3','--bs','--bb','--p1','--p2','--fb1','--fb2','--inb','--hd1','--hd2','--hdt','--hdr','--pa','--pb','--pt','--ht','--tx-b','--tx-bs','--tx-bm','--tx-ba','--tx-i','--tx-s','--tx-m'];
 function clear(){VARS.forEach(v=>R.style.removeProperty(v));B.classList.remove('cs','ct')}
 function loginTheme(){let t='electric';try{t=localStorage.getItem('tema2')||t}catch(e){}if(t==='mesin')R.removeAttribute('data-theme');else R.dataset.theme=t}
-function meta(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(R).getPropertyValue('--hd1').trim()||m.content}
+function meta(){window.barPaint&&barPaint()}
 function texOut(s){const t=TX[s.tx]||TX.polos,o=t.f(s.ts/100);return{o,img:o.svg?U(o.svg):'none'}}
 function applyApp(){
  clear();R.removeAttribute('data-theme');
@@ -1013,7 +1014,7 @@ function build(){
  const d=document.createElement('div');d.id='as';
  d.innerHTML=`<div id="asp"><div class="t2"><span>Tampilan halaman</span><button id="asx" aria-label="Tutup">×</button></div>
 <div class="ash">Gaya siap pakai</div><div class="asps">${PS.map((p,i)=>`<button class="chip" data-p="${i}"><i class="psw" style="background:linear-gradient(135deg,${p[1].bg} 50%,${p[1].ac} 50%)"></i>${p[0]}</button>`).join('')}</div>
-<div class="ash">Motif header (logo &amp; nama koperasi)</div><div class="asps">${window.hmChips()}</div><div class="ash">Tekstur latar</div><div class="astx">${Object.keys(TX).map(k=>`<button data-t="${k}"><span class="sw"></span><b>${TX[k].n}</b></button>`).join('')}</div>
+<div class="ash">Motif header (logo &amp; nama koperasi)</div><div class="asps">${window.hmChips()}</div><div class="ash">Warna bilah atas browser (alamat web)</div><div class="asps">${window.barChips()}</div><div class="ash">Tekstur latar</div><div class="astx">${Object.keys(TX).map(k=>`<button data-t="${k}"><span class="sw"></span><b>${TX[k].n}</b></button>`).join('')}</div>
 <label class="asr"><span>Kekuatan tekstur</span><input type="range" id="ass" min="0" max="100"></label>
 <label class="asr"><span>Tekstur juga pada kartu</span><input type="checkbox" id="asct"></label>
 <div class="ash">Warna</div><div class="asg">${CL.map(c=>cin(...c)).join('')}</div>
@@ -1030,6 +1031,7 @@ function build(){
   if(b.id==='asx'){d.classList.remove('on');return}
   if(b.dataset.p!=null){S=clean(PS[+b.dataset.p][1]);save();if(on)applyApp();sync();paintSw();return}
   if(b.dataset.hm){setHm(b.dataset.hm);return}
+  if(b.dataset.bar){setBar(b.dataset.bar);return}
   if(b.dataset.t){upd({tx:b.dataset.t});return}
   if(b.id==='ascp'){const v=Q('#asco').value;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const t=Q('#asco');t.select();document.execCommand('copy')}).then(()=>msg('Kode tersalin.'),()=>msg('Kode tersalin.'));return}
   if(b.id==='asap'){const s=parse(Q('#asco').value);if(!s){msg('Kode tidak dikenali. Tempel kode lengkap yang berakhiran /*TAMPILAN:{...}*/');return}S=s;save();if(on)applyApp();sync();paintSw();msg('Kode diterapkan.');return}
@@ -1054,9 +1056,21 @@ let cur='hex';try{cur=localStorage.getItem('hm')||cur}catch(e){}if(!MO.some(m=>m
 const g=n=>getComputedStyle(r).getPropertyValue(n).trim(),px=h=>{h=/^#([0-9a-f]{6})$/i.exec(h);return h?[0,2,4].map(i=>parseInt(h[1].substr(i,2),16)):null},
 L=c=>{const[a,b,d]=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a+.7152*b+.0722*d},
 ct=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)},hx=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const BM=[['auto','Otomatis (kontras)'],['gelap','Gelap'],['terang','Terang'],['aksen','Aksen'],['sama','Sama dengan header']];
+let bm='auto';try{bm=localStorage.getItem('bar')||bm}catch(e){}if(!BM.some(m=>m[0]===bm))bm='auto';
+const mx=(a,b,t)=>a.map((v,i)=>v*t+b[i]*(1-t));
+function barPaint(){const h1=px(g('--hd1')),h2=px(g('--hd2'));if(!h1||!h2)return;const base=mx(h1,h2,.5),cy=px(g('--cy')),b1=px(g('--b1')),ht=px(g('--hdt'));
+const dark=mx(base,[0,0,0],.14),light=mx(base,[255,255,255],.08);let c;
+if(bm==='gelap')c=dark;else if(bm==='terang')c=light;else if(bm==='sama')c=h1;
+else if(bm==='aksen')c=[cy,b1,ht].filter(Boolean).sort((x,y)=>ct(y,base)-ct(x,base))[0]||light;
+else c=ct(dark,base)>=ct(light,base)?dark:light;
+const m=document.querySelector('meta[name=theme-color]');if(m)m.content=hx(c)}
+window.barPaint=barPaint;
+window.setBar=id=>{if(!BM.some(m=>m[0]===id))return;bm=id;try{localStorage.setItem('bar',id)}catch(e){}last='';barPaint();document.querySelectorAll('[data-bar]').forEach(b=>b.classList.toggle('on',b.dataset.bar===bm))};
+window.barChips=()=>BM.map(m=>`<button class="chip ${m[0]===bm?'on':''}" data-bar="${m[0]}">${m[1]}</button>`).join('');
 let last='',q=0;
-function paint(){q=0;r.dataset.hm=cur;const h1=px(g('--hd1')),h2=px(g('--hd2'));if(!h1||!h2)return;
-const ht=px(g('--hdt'))||[255,255,255],cy=px(g('--cy')),b1=px(g('--b1')),key=[cur,g('--hd1'),g('--hd2'),g('--hdt'),g('--cy'),g('--b1')].join('|');if(key===last)return;last=key;
+function paint(){q=0;barPaint();r.dataset.hm=cur;const h1=px(g('--hd1')),h2=px(g('--hd2'));if(!h1||!h2)return;
+const ht=px(g('--hdt'))||[255,255,255],cy=px(g('--cy')),b1=px(g('--b1')),key=[cur,bm,g('--hd1'),g('--hd2'),g('--hdt'),g('--cy'),g('--b1')].join('|');if(key===last)return;last=key;
 const base=h1.map((v,i)=>(v+h2[i])/2),dk=L(base)<.22,ok=c=>c&&ct(c,base)>=3;
 let e;if(cur==='neon'){e=[cy,b1,ht].find(ok)||(dk?[255,255,255]:[0,0,0])}else{e=ok(ht)?ht:(dk?[255,255,255]:[0,0,0])}
 r.style.setProperty('--hm-e',hx(e));if(!dk&&cur==='neon')r.style.setProperty('--hm-eo','.55');else r.style.removeProperty('--hm-eo');r.style.setProperty('--hm-f',dk?'rgba(255,255,255,.11)':'rgba(0,0,0,.24)')}
