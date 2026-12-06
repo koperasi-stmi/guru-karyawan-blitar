@@ -429,6 +429,13 @@ td{border-bottom-color:var(--sep)}
 /* tombol Detail di baris Saham: angka bergeser ke kiri, tombol di kanannya, bingkai putih tipis */
 .al .shr .sv{width:auto;margin-left:auto}.al .shr .sv::after{content:none}
 .al .shr .dtb{flex:none;margin-left:12px;padding:2px 11px;font-size:12px;line-height:1.5;border:1px solid rgba(255,255,255,.4)}
+
+/* ===== Teks judul kolom/label berwarna aksen: dicampur dengan warna teks agar selalu terbaca (aksen gelap pada kartu gelap tadi nyaris tak terlihat) ===== */
+:root{--cyt:color-mix(in srgb,var(--cy) 12%,var(--text))}
+@media screen{
+th,.k small,.lp .s td,.wf b,#dtm .hd2,#tp .t2{color:var(--cyt)}
+th{font-weight:800;text-shadow:none}
+}
 </style></head><body><header id="hd"><img src="logo-koperasi.png" alt="Logo SMK Islam Blitar"><div><b>KOPERASI GURU &amp; KARYAWAN</b><span>STM ISLAM BLITAR</span></div><button id="thb" aria-label="Pilih tema" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button><div id="hu" class="hide"><span id="hno" class="hide"></span><span id="hun" data-fit="11" data-min="7"></span><button id="huo" aria-label="Menu akun" aria-expanded="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div><button id="hul" class="hide"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Keluar</button></header>
 <div id="tb" class="hide"></div>
 <div class="w">
