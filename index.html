@@ -460,9 +460,9 @@ th{font-weight:800;text-shadow:none}
 }
 
 /* judul kolom Riwayat bulanan: huruf sama dengan isi tabel (Januari, Pebruari, dst.) */
-@media screen{th.c0,th.c1,th.c2,th.c3,th.c4,th.c5,th.c6,th.c7{font:inherit;font-weight:600;letter-spacing:normal;text-transform:none}}
+@media screen{th.c0,th.c1,th.c2,th.c3,th.c4,th.c5,th.c6,th.c7,th.c8{font:inherit;font-weight:600;letter-spacing:normal;text-transform:none}}
 /* judul kolom Riwayat bulanan (Wajib, Sukarela, dst.) rata tengah terhadap nominalnya */
-th.c1,th.c2,th.c3,th.c4,th.c5,th.c6,th.c7{text-align:center}
+th.c1,th.c2,th.c3,th.c4,th.c5,th.c6,th.c7,th.c8{text-align:center}
 
 /* ===== Tabel selang-seling untuk semua tema; garis antarbaris dihilangkan (cukup beda warna) ===== */
 :root{--zb:color-mix(in srgb,var(--text) 9%,transparent)}
@@ -510,7 +510,7 @@ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(r.s),iterations:20
 return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(r.i)},k,b64(r.c))));}
 function calc(d){let[w,s,k,p,pk,sh]=d.b,pt=p,jasa=0,an=0,pb2=0;return d.m.map((x,i)=>{const[pok,wj,sim,amb,kh,ang,pb,jp,js]=x;
 w+=wj;s+=sim-amb;k+=kh;p=p-ang+pb;pt+=pb;jasa+=jp+js;an+=ang;pb2+=pb;const tot=pok+w+s+k;sh+=tot/15000;
-return{i,pok,wj,sim,amb,kh,ang,pb,w,s,k,p,pt,tot,sh,jasa,an,pb2}})}
+return{i,pok,wj,sim,amb,kh,ang,pb,w,s,k,p,pt,tot,sh,jasa,an,pb2,jm:jp+js}})}
 let R,D,sel=11;
 let lockT=0,fail=0;
 let ALL=null,view='rekap',srt='nom',nOpen=0;
@@ -796,8 +796,8 @@ return[
 ['Pinjaman',(r.p>0||r.pt>0?`<div class="al" style="margin-top:0"><div class="r"><span>Sisa pinjaman</span>${accH(Math.max(r.p,0))}</div><div class="r"><span>Pinjaman baru (Jan–${sel_.slice(0,3)})</span>${accH(r.pb2)}</div><div class="r"><span>Angsuran (Jan–${sel_.slice(0,3)})</span>${accH(r.an)}</div><div class="r"><span>Partisipasi jasa (Jan–${sel_.slice(0,3)})</span>${accH(r.jasa)}</div></div>
 <div class="pg"><div style="width:${paid}%"></div></div><div class="note">${paid.toFixed(0)}% dari total pinjaman tahun ini sudah diangsur.</div>`:'<div class="sub">Belum ada pinjaman tahun ini.</div>'),{k:'m2'}],
 ['Simpanan &amp; pinjaman per bulan',`${chart()}<div class="note"><span style="color:${chCols().a}">●</span> Total simpanan &nbsp; <span style="color:${chCols().b}">●</span> Sisa pinjaman &nbsp; Ketuk bulan untuk melihat posisinya.</div>`,{k:'m3'}],
-['Riwayat bulanan',`${ov(`<table><tr><th class="c0">Bulan</th><th class="c1">Wajib</th><th class="c2">Sukarela +</th><th class="c3">Sukarela −</th><th class="c4">Angsuran</th><th class="c5">Pinjaman baru</th><th class="c6">Total simpanan</th><th class="c7">Sisa pinjaman</th></tr>
-${R.map(x=>`<tr class="${x.i===sel?'on':''}"><td class="c0">${BL[x.i]}</td><td class="c1">${rp(x.wj)}</td><td class="c2">${rp(x.sim)}</td><td class="c3">${rp(x.amb)}</td><td class="c4">${rp(x.ang)}</td><td class="c5">${rp(x.pb)}</td><td class="c6">${rp(x.tot)}</td><td class="c7">${rp(Math.max(x.p,0))}</td></tr>`).join('')}</table>`)}
+['Riwayat bulanan',`${ov(`<table><tr><th class="c0">Bulan</th><th class="c1">Sisa pinjaman</th><th class="c2">Pinjaman baru</th><th class="c3">Angsuran</th><th class="c4">Jasa</th><th class="c5">Sukarela +</th><th class="c6">Sukarela −</th><th class="c7">Wajib</th><th class="c8">Total simpanan</th></tr>
+${R.map(x=>`<tr class="${x.i===sel?'on':''}"><td class="c0">${BL[x.i]}</td><td class="c1">${rp(Math.max(x.p,0))}</td><td class="c2">${rp(x.pb)}</td><td class="c3">${rp(x.ang)}</td><td class="c4">${rp(x.jm)}</td><td class="c5">${rp(x.sim)}</td><td class="c6">${rp(x.amb)}</td><td class="c7">${rp(x.wj)}</td><td class="c8">${rp(x.tot)}</td></tr>`).join('')}</table>`)}
 <div class="note">Bila ada selisih, hubungi pengurus koperasi.</div>`,{k:'m4',h:'tall'}]]}
 /* ===== Bolong untuk anggota: Angsuran, Jasa, Sukarela =====
    Bulan baru ikut dihitung setelah tanggal 20 lewat (mulai tgl 21, WIB). Contoh: sebelum 21 Desember hitungan berhenti di Nopember. */
