@@ -1114,4 +1114,28 @@ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.hd2 button'))
 m.querySelector('.isi').innerHTML=h;m.classList.add('on')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dtl]');if(!b)return;const c=b.closest('.card,.win')||document;const src=c.querySelector('[data-dtlsrc]');if(src)buka(src.outerHTML)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutup()})})();
+</script><script>/* Geser dengan mouse (drag) untuk semua tampilan yang bisa digeser ke samping. Berlaku otomatis juga untuk tabel yang dibuat belakangan. */
+(function(){
+const CSS=document.createElement('style');
+CSS.textContent='.dragx{cursor:grab}.dragging,.dragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}';
+document.head.appendChild(CSS);
+function sc(el){for(;el&&el!==document.documentElement;el=el.parentElement){const o=getComputedStyle(el).overflowX;if((o==='auto'||o==='scroll')&&el.scrollWidth>el.clientWidth+1)return el}return null}
+let el=null,x0=0,s0=0,moved=false,id=null;
+document.addEventListener('mousemove',e=>{
+ if(e.buttons===0&&!el){const c=sc(e.target);document.querySelectorAll('.dragx').forEach(n=>{if(n!==c)n.classList.remove('dragx')});if(c)c.classList.add('dragx')}
+ if(!el)return;const d=e.clientX-x0;
+ if(!moved&&Math.abs(d)>4){moved=true;el.classList.add('dragging')}
+ if(moved){el.scrollLeft=s0-d;e.preventDefault()}
+});
+document.addEventListener('mousedown',e=>{
+ if(e.button!==0||e.target.closest('input,textarea,select,button,a,label,[contenteditable]'))return;
+ const c=sc(e.target);if(!c)return;
+ el=c;x0=e.clientX;s0=c.scrollLeft;moved=false;
+});
+function end(){if(el){el.classList.remove('dragging');if(moved){const t=el;const stop=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',stop,true),0)}}el=null;moved=false}
+document.addEventListener('mouseup',end);
+document.addEventListener('mouseleave',end);
+window.addEventListener('blur',end);
+document.addEventListener('dragstart',e=>{if(el)e.preventDefault()});
+})();
 </script></body></html>
