@@ -882,6 +882,13 @@ d.innerHTML='<span style="flex:1">Versi baru tersedia.</span><button style="bord
 const b=d.querySelectorAll('button');b[0].onclick=()=>location.reload();b[1].onclick=()=>d.remove();document.body.appendChild(d)})}
 (()=>{const bn=$('#ib'),tx=$('#ibt'),go=$('#ibg'),x=$('#ibx');let ev=null;
 const stand=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ua=navigator.userAgent;
+/* Browser yang benar-benar mengirim beforeinstallprompt. Vivo, UC, MIUI, Oppo/HeyTap, Huawei, Firefox, Safari Mac, dll. tidak -> pakai petunjuk manual. */
+const nat=/Chrome\/|Chromium\/|SamsungBrowser|Edg\/|OPR\//.test(ua)&&!/VivoBrowser|vivo|UCBrowser|UCWEB|MiuiBrowser|XiaoMi|HeyTapBrowser|OppoBrowser|HuaweiBrowser|HMSCore|MZBrowser|QQBrowser|Quark|baidu|Puffin|Silk|DuckDuckGo|Firefox|FxiOS/i.test(ua);
+const cara=()=>{
+ if(/android|mobile/i.test(ua))return'Ketuk menu browser (ikon ⋮ atau ≡), lalu pilih “Pasang aplikasi”, “Tambahkan ke layar utama”, atau “Tambah ke desktop”.';
+ if(/Firefox/i.test(ua))return'Firefox di komputer belum menyediakan pemasangan aplikasi web. Buka halaman ini di Chrome atau Edge, lalu klik ikon Pasang di ujung kanan bilah alamat.';
+ if(/Macintosh/i.test(ua)&&/Safari/i.test(ua)&&!/Chrome|Chromium/i.test(ua))return'Di menu Berkas Safari, pilih “Tambahkan ke Dock” (macOS Sonoma ke atas).';
+ return'Buka menu browser, lalu cari “Pasang aplikasi” atau “Tambahkan ke layar utama”.'};
 let hid=0,inst=0;try{if(stand)localStorage.setItem('inst','1');hid=+localStorage.getItem('ibx')||0;inst=localStorage.getItem('inst')}catch(e){}
 if(stand||inst||Date.now()-hid<6048e5)return;
 const show=(m,b)=>{tx.innerHTML=m;go.textContent=b;bn.classList.add('on');document.body.classList.add('ib')};
@@ -891,7 +898,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show('<b>Pasa
 addEventListener('appinstalled',()=>{try{localStorage.setItem('inst','1')}catch(e){}off()});
 go.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null}hide()};x.onclick=hide;
 if(/iphone|ipad|ipod/i.test(ua))show('<b>Pasang Koperasi SMKS Islam 1 Kota Blitar</b><span>Buka lewat Safari, ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih “Tambah ke Layar Utama”.</span>','Mengerti');
-else if(/android/i.test(ua))setTimeout(()=>{if(!ev)show('<b>Pasang Koperasi SMKS Islam 1 Kota Blitar</b><span>Ketuk menu ⋮ di pojok browser, lalu pilih “Pasang aplikasi” atau “Tambahkan ke layar utama”.</span>','Mengerti')},3000);
+else if(!nat)setTimeout(()=>{if(!ev)show('<b>Pasang Koperasi SMKS Islam 1 Kota Blitar</b><span>'+cara()+'</span>','Mengerti')},3000);
+/* Chrome/Edge/Samsung/Opera mengirim dialog pasang sendiri (event di atas); bila event tidak datang berarti aplikasi sudah terpasang -> tidak perlu petunjuk. */
 })();
 try{localStorage.removeItem('tema');localStorage.removeItem('tpw')}catch(e){}
 /* pemilih tema (37 tema; Electric = tema awal) */
